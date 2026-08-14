@@ -1,0 +1,223 @@
+/* ==========================================================================
+   Capparel Corporate Wear — Shared Form Styles
+   Brand tokens (match the Figma design system)
+   ========================================================================== */
+
+:root {
+  --navy-dark: #1e3a5f;
+  --navy-light: #4a6583;
+  --white: #ffffff;
+  --black: #000000;
+  --gray: #7a7a7a;
+  --gray-bg: #f2f4f7;
+  --red: #e94235;
+  --font: 'Inter', Arial, Helvetica, sans-serif;
+}
+
+/* ---------- Generic field styles ---------- */
+.cw-form {
+  font-family: var(--font);
+  width: 100%;
+  max-width: 700px;
+}
+
+.cw-form .cw-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 640px) {
+  .cw-form .cw-row {
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+.cw-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.cw-form label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: inherit;
+}
+
+.cw-form input[type="text"],
+.cw-form input[type="email"],
+.cw-form input[type="tel"],
+.cw-form select,
+.cw-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  font-family: var(--font);
+  font-size: 14px;
+  color: var(--black);
+  background: var(--gray-bg);
+  border: 1px solid transparent;
+  border-radius: 4px;
+  outline: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+/* Variant used on dark backgrounds (e.g. Contact page navy panel) */
+.cw-form.cw-form--dark input[type="text"],
+.cw-form.cw-form--dark input[type="email"],
+.cw-form.cw-form--dark input[type="tel"],
+.cw-form.cw-form--dark select,
+.cw-form.cw-form--dark textarea {
+  background: transparent;
+  border: 1px solid var(--navy-light);
+  color: var(--white);
+}
+
+.cw-form.cw-form--dark input::placeholder,
+.cw-form.cw-form--dark textarea::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.cw-form input:focus,
+.cw-form select:focus,
+.cw-form textarea:focus {
+  border-color: var(--red);
+}
+
+.cw-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.cw-form .cw-error-msg {
+  display: none;
+  color: var(--red);
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.cw-field.cw-invalid input,
+.cw-field.cw-invalid select,
+.cw-field.cw-invalid textarea {
+  border-color: var(--red) !important;
+}
+
+.cw-field.cw-invalid .cw-error-msg {
+  display: block;
+}
+
+/* Honeypot — hidden from real users, bots tend to fill every field */
+.cw-hp {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* ---------- Buttons ---------- */
+.cw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+.cw-btn:active {
+  transform: translateY(1px);
+}
+
+.cw-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cw-btn--red {
+  background: var(--red);
+  color: var(--white);
+}
+
+.cw-btn--dark {
+  background: var(--navy-dark);
+  color: var(--white);
+}
+
+.cw-btn--white {
+  background: var(--white);
+  color: var(--black);
+}
+
+.cw-btn--full {
+  width: 100%;
+}
+
+/* ---------- Status / feedback banner ---------- */
+.cw-status {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 14px 16px;
+  border-radius: 4px;
+  margin-top: 16px;
+}
+
+.cw-status.cw-status--show {
+  display: flex;
+}
+
+.cw-status--success {
+  background: #e6f6ec;
+  color: #1e7e34;
+  border: 1px solid #b7e4c7;
+}
+
+.cw-status--error {
+  background: #fdecea;
+  color: #c0392b;
+  border: 1px solid #f5c6cb;
+}
+
+/* ---------- Newsletter (pill) form ---------- */
+.cw-newsletter-form {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cw-newsletter-form input[type="email"] {
+  flex: 1;
+  min-width: 220px;
+  padding: 14px 20px;
+  border-radius: 24px;
+  border: 1px solid var(--navy-light);
+  background: transparent;
+  color: var(--white);
+  font-family: var(--font);
+  font-size: 14px;
+}
+
+.cw-newsletter-form input[type="email"]::placeholder {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.cw-newsletter-form .cw-btn {
+  border-radius: 24px;
+  white-space: nowrap;
+}
+
+.cw-newsletter-form .cw-status {
+  width: 100%;
+}
